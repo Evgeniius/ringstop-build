@@ -1,6 +1,7 @@
 #include "FeedbackDetector.h"
 #include <algorithm>
 #include <cmath>
+#include <array>
 
 namespace ringstop
 {
@@ -243,7 +244,7 @@ void FeedbackDetector::analyseFrame()
         if (numFound < (int) found.size()) found[(size_t) numFound++] = { i, v, prom };
         else
         {
-            auto* weakest = std::min_element (found.begin(), found.end(), [] (auto& a, auto& b) { return a.db < b.db; });
+            auto weakest = std::min_element (found.begin(), found.end(), [] (auto& a, auto& b) { return a.db < b.db; });
             if (v > weakest->db) *weakest = { i, v, prom };
         }
     }
