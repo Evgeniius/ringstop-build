@@ -243,7 +243,7 @@ void FeedbackDetector::analyseFrame()
         if (numFound < (int) found.size()) found[(size_t) numFound++] = { i, v, prom };
         else
         {
-            auto weakest = std::min_element (found.begin(), found.end(), [] (auto& a, auto& b) { return a.db < b.db; });
+            std::array<Peak, 8>::iterator weakest = std::min_element (found.begin(), found.end(), [] (const Peak& a, const Peak& b) { return a.db < b.db; });
             if (v > weakest->db) *weakest = { i, v, prom };
         }
     }
